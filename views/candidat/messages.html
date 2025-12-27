@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Messages</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../candidat.css">
+</head>
+<body>
+
+<div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15 7H21L16.5 11L18 16L12 13.5L6 16L7.5 11L3 7H9L12 2Z" fill="white"/>
+                </svg>
+            </div>
+            <h4 class="mb-0">JobPredicts</h4>
+        </div>
+        
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="dashboard.html" class="active" data-tab="dashboard"><i class="bi bi-speedometer2"></i> Tableau de bord</a></li>
+                <li><a href="offres.html" data-tab="offres"><i class="bi bi-search"></i> Trouver des offres</a></li>
+                <li><a href="candidatures.html" data-tab="applications"><i class="bi bi-briefcase"></i> Mes candidatures</a></li>
+                <li><a href="cv.html" data-tab="cv"><i class="bi bi-file-earmark"></i> Mon CV</a></li>
+                <li><a href="messages.html" data-tab="messages"><i class="bi bi-envelope"></i> Messages</a></li>
+                <li><a href="profile.html" data-tab="profile"><i class="bi bi-person"></i> Mon profil</a></li>
+                <li><a href="securite.html" data-tab="securite"><i class="bi bi-shield-check"></i> Sécurité</a></li>
+                <li><a href="aide.html" data-tab="aide"><i class="bi bi-question-circle"></i> Aide</a></li>
+            </ul>
+        </div>
+    </div>
+
+<div class="main-content">
+    <div class="top-bar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="bi bi-list"></i>
+            </button>
+            
+            <div class="search-bar">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Rechercher des offres...">
+            </div>
+            
+            <div class="top-bar-actions">
+                <!-- Menu déroulant des notifications -->
+                <div class="dropdown">
+                    <div class="notification-icon" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                        <div class="notification-header">
+                            <h6 class="mb-0">Notifications</h6>
+                            <a href="#" class="text-primary small">Tout marquer comme lu</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="notification-list">
+                            <a href="#" class="dropdown-item notification-item unread">
+                                <div class="notification-icon bg-primary">
+                                    <i class="bi bi-briefcase"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="mb-0"><strong>Nouvelle offre correspondante</strong></p>
+                                    <small>Développeur React Senior chez TechCorp - 95% de compatibilité</small>
+                                    <small class="text-muted">Il y a 2 heures</small>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item notification-item unread">
+                                <div class="notification-icon bg-success">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="mb-0"><strong>Entretien programmé</strong></p>
+                                    <small>Entretien avec DataTech Labs le 25 Jan à 14h</small>
+                                    <small class="text-muted">Hier à 15:30</small>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item notification-item">
+                                <div class="notification-icon bg-warning">
+                                    <i class="bi bi-envelope"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="mb-0"><strong>Nouveau message</strong></p>
+                                    <small>Sarah Martin de TechSolutions vous a envoyé un message</small>
+                                    <small class="text-muted">15 Jan</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item text-center">
+                            <i class="bi bi-bell"></i> Voir toutes les notifications
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Profil utilisateur avec dropdown -->
+                <div class="user-profile dropdown">
+                    <div class="d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" class="user-avatar" alt="Profile">
+                        <span class="d-none d-md-inline">Votre Nom</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <div class="dropdown-header">
+                            <h6>Votre Nom Complet</h6>
+                            <small>votre.email@exemple.com</small>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="#">
+                            <i class="bi bi-box-arrow-right"></i> Déconnexion
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="content-area">
+        <div id="messages" class="tab-content active">
+                <h2 class="page-title">Messagerie</h2>
+                
+                <div class="messages-container">
+                    <div class="conversations-list">
+                        <!-- Conversation 1 -->
+                        <div class="conversation-item active" data-conversation="1">
+                            <div class="conversation-header">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="conversation-avatar" alt="Recruteur">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0">Sarah Martin - HPS Worldwide</h6>
+                                    <small class="conversation-time">Il y a 2 min</small>
+                                </div>
+                            </div>
+                            <p class="conversation-preview">Bonjour, nous aimerions vous inviter à un entretien...</p>
+                        </div>
+                        
+                        <!-- Conversation 2 -->
+                        <div class="conversation-item" data-conversation="2">
+                            <div class="conversation-header">
+                                <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="conversation-avatar" alt="Recruteur">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0">Leila Benani - Maroc Telecom</h6>
+                                    <small class="conversation-time">Hier</small>
+                                </div>
+                            </div>
+                            <p class="conversation-preview">Merci pour votre candidature. Nous reviendrons vers vous...</p>
+                        </div>
+                        
+                        <!-- Conversation 3 -->
+                        <div class="conversation-item" data-conversation="3">
+                            <div class="conversation-header">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="conversation-avatar" alt="Recruteur">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-0">Youssef Alami - OCP Group</h6>
+                                    <small class="conversation-time">15 Jan</small>
+                                </div>
+                            </div>
+                            <p class="conversation-preview">Votre profil nous intéresse pour un poste supplémentaire...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="message-area">
+                        <div class="message-header">
+                            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="conversation-avatar" alt="Recruteur">
+                            <div>
+                                <h5 class="mb-0">Sarah Martin</h5>
+                                <small class="text-muted">Responsable Recrutement - HPS Worldwide</small>
+                            </div>
+                        </div>
+                        
+                        <div class="message-content" id="messageContent">
+                            <div class="message-bubble message-received">
+                                <p>Bonjour [Votre Prénom], nous avons examiné votre candidature et nous sommes très impressionnés par votre profil.</p>
+                                <small class="text-muted">10:15</small>
+                            </div>
+                            
+                            <div class="message-bubble message-received">
+                                <p>Nous aimerions vous inviter à un premier entretien technique. Seriez-vous disponible mercredi prochain à 14h ?</p>
+                                <small class="text-muted">10:16</small>
+                            </div>
+                            
+                            <div class="message-bubble message-sent">
+                                <p>Bonjour Sarah, merci beaucoup pour votre retour positif ! Oui, mercredi à 14h me convient parfaitement.</p>
+                                <small class="text-white-50">10:20</small>
+                            </div>
+                            
+                            <div class="message-bubble message-received">
+                                <p>Parfait ! L'entretien se déroulera en ligne via Google Meet. Je vous enverrai le lien demain.</p>
+                                <small class="text-muted">10:22</small>
+                            </div>
+                            
+                            <div class="message-bubble message-sent">
+                                <p>Excellent, je reste à votre disposition pour toute information complémentaire.</p>
+                                <small class="text-white-50">10:25</small>
+                            </div>
+                        </div>
+                        
+                        <div class="message-input">
+                            <input type="text" id="messageInput" placeholder="Tapez votre message...">
+                            <button class="btn btn-primary" id="sendMessageBtn">
+                                <i class="bi bi-send"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="candidat.js"></script>
+</body>
+</html>

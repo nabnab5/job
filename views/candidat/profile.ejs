@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon profil</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/candidat.css">
+</head>
+<body>
+
+<div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15 7H21L16.5 11L18 16L12 13.5L6 16L7.5 11L3 7H9L12 2Z" fill="white"/>
+                </svg>
+            </div>
+            <h4 class="mb-0">JobPredicts</h4>
+        </div>
+        
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="dashboard.html" class="active" data-tab="dashboard"><i class="bi bi-speedometer2"></i> Tableau de bord</a></li>
+                <li><a href="offres.html" data-tab="offres"><i class="bi bi-search"></i> Trouver des offres</a></li>
+                <li><a href="candidatures.html" data-tab="applications"><i class="bi bi-briefcase"></i> Mes candidatures</a></li>
+                <li><a href="cv.html" data-tab="cv"><i class="bi bi-file-earmark"></i> Mon CV</a></li>
+                <li><a href="messages.html" data-tab="messages"><i class="bi bi-envelope"></i> Messages</a></li>
+                <li><a href="profile.html" data-tab="profile"><i class="bi bi-person"></i> Mon profil</a></li>
+                <li><a href="securite.html" data-tab="securite"><i class="bi bi-shield-check"></i> Sécurité</a></li>
+                <li><a href="aide.html" data-tab="aide"><i class="bi bi-question-circle"></i> Aide</a></li>
+            </ul>
+        </div>
+    </div>
+
+<div class="main-content">
+    <div class="top-bar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="bi bi-list"></i>
+            </button>
+            
+            <div class="search-bar">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Rechercher des offres...">
+            </div>
+            
+            <div class="top-bar-actions">
+                <!-- Menu déroulant des notifications -->
+                <div class="dropdown">
+                    <div class="notification-icon" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                        <div class="notification-header">
+                            <h6 class="mb-0">Notifications</h6>
+                            <a href="#" class="text-primary small">Tout marquer comme lu</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="notification-list">
+                            <a href="#" class="dropdown-item notification-item unread">
+                                <div class="notification-icon bg-primary">
+                                    <i class="bi bi-briefcase"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="mb-0"><strong>Nouvelle offre correspondante</strong></p>
+                                    <small>Développeur React Senior chez TechCorp - 95% de compatibilité</small>
+                                    <small class="text-muted">Il y a 2 heures</small>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item notification-item unread">
+                                <div class="notification-icon bg-success">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="mb-0"><strong>Entretien programmé</strong></p>
+                                    <small>Entretien avec DataTech Labs le 25 Jan à 14h</small>
+                                    <small class="text-muted">Hier à 15:30</small>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item notification-item">
+                                <div class="notification-icon bg-warning">
+                                    <i class="bi bi-envelope"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="mb-0"><strong>Nouveau message</strong></p>
+                                    <small>Sarah Martin de TechSolutions vous a envoyé un message</small>
+                                    <small class="text-muted">15 Jan</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item text-center">
+                            <i class="bi bi-bell"></i> Voir toutes les notifications
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Profil utilisateur avec dropdown -->
+                <div class="user-profile dropdown">
+                    <div class="d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+                         <% if (user.photo) { %>
+                          <img id="user-photo" src="/uploads/photos/<%= user.photo %>" alt="Photo de profil">
+                         <% } else { %> 
+                        <span class="d-none d-md-inline"><%= user.firstname %> <%= user.lastname %></span>
+                            <% } %>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <div class="dropdown-header">
+                            <h6><%= user.firstname %> <%= user.lastname %></h6>
+                            <small><%= user.email %></small>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="#">
+                            <i class="bi bi-box-arrow-right"></i> Déconnexion
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="content-area">
+        <div id="profile" class="tab-content active">
+                <h2 class="page-title">Mon profil</h2>
+                
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <!-- REMPLACEZ CE LIEN PAR VOTRE PHOTO -->
+ <% if (user.photo) { %>
+                          <img id="user-photo" src="/uploads/photos/<%= user.photo %>" alt="Photo de profil" class="profile-avatar">
+                         <% } %>
+                        <div class="profile-details">
+                            <!-- REMPLACEZ PAR VOS INFORMATIONS -->
+                            <h3><%= user.firstname %> <%= user.lastname %></h3>
+                            <p class="text-muted"><%= user.phone %></p>
+                            <p><i class="bi bi-envelope"></i><%= user.email %></p>
+                            <p><i class="bi bi-telephone"></i> <%= user.phone %></p>
+                            <div class="profile-stats">
+                                <div class="profile-stat">
+                                    <div class="stat-value">85%</div>
+                                    <div class="stat-label">Profil complet</div>
+                                </div>
+                                <div class="profile-stat">
+                                    <div class="stat-value">92%</div>
+                                    <div class="stat-label">Score CV</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+                            <i class="bi bi-pencil"></i>      <%= isComplete ? 'Modifier le profil' : 'Complétez le profil' %>
+
+                        </button>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <h5><i class="bi bi-lightning-charge"></i> Vos compétences techniques</h5>
+                        
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5><i class="bi bi-briefcase"></i> Votre expérience professionnelle</h5>
+                            <ul class="list-unstyled">
+                                <!-- EXPÉRIENCE 1 -->
+                                <li class="mb-3">
+                                    <strong>Votre Poste Actuel/Récent</strong><br>
+                                    <small class="text-muted">Nom de l'Entreprise | Mois Année - Présent</small>
+                                    <p class="mb-0">Description de vos responsabilités et réalisations principales.</p>
+                                </li>
+                                <!-- EXPÉRIENCE 2 -->
+                                <li class="mb-3">
+                                    <strong>Poste Précédent</strong><br>
+                                    <small class="text-muted">Nom de l'Entreprise | Mois Année - Mois Année</small>
+                                    <p class="mb-0">Description de vos missions et accomplissements.</p>
+                                </li>
+                                <!-- EXPÉRIENCE 3 (optionnel) -->
+                                <li>
+                                    <strong>Autre Poste</strong><br>
+                                    <small class="text-muted">Nom de l'Entreprise | Mois Année - Mois Année</small>
+                                    <p class="mb-0">Description succincte de votre rôle.</p>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <h5><i class="bi bi-mortarboard"></i> Votre formation et certifications</h5>
+                            <ul class="list-unstyled">
+                                <!-- FORMATION 1 -->
+                                <li class="mb-3">
+                                    <strong>Votre Diplôme Principal</strong><br>
+                                    <small class="text-muted">Nom de l'Établissement | Année - Année</small>
+                                    <p class="mb-0">Spécialisation ou mention obtenue.</p>
+                                </li>
+                                <!-- FORMATION 2 -->
+                                <li class="mb-3">
+                                    <strong>Autre Formation</strong><br>
+                                    <small class="text-muted">Nom de l'Organisme | Année</small>
+                                    <p class="mb-0">Description de la certification ou formation.</p>
+                                </li>
+                                <!-- CERTIFICATION -->
+                                <li>
+                                    <strong>Certification Professionnelle</strong><br>
+                                    <small class="text-muted">Organisme de Certification | Année</small>
+                                    <p class="mb-0">Nom et niveau de la certification.</p>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-6">
+                            <h5><i class="bi bi-globe"></i> Vos langues</h5>
+                            <!-- <div class="skills-container">
+                                <span class="skill-tag">Arabe (Langue maternelle)</span>
+                                <span class="skill-tag">Français (Courant)</span>
+                                <span class="skill-tag">Anglais (Intermédiaire/Avancé)</span>
+                                <span class="skill-tag">Espagnol (Débutant)</span>
+                            </div> -->
+                              <% if(user.skills && user.skills.length) { %>
+                                  <% user.skills.forEach(skill => { %>
+                                    <span class="skill-tag"><%= skill %></span>
+                                  <% }) %>
+                              <% } %>
+                        </div>
+                        <div class="col-md-6">
+                            <h5><i class="bi bi-geo-alt"></i> Vos préférences</h5>
+                            <div class="mt-2">
+                                <p><i class="bi bi-geo-alt-fill text-primary"></i> <strong>Localisation :</strong> Votre Ville, Maroc</p>
+                                <p><i class="bi bi-briefcase-fill text-primary"></i> <strong>Type de contrat :</strong> CDI, CDD, Stage</p>
+                                <p><i class="bi bi-laptop-fill text-primary"></i> <strong>Télétravail :</strong> Hybride, 100% présentiel, Full remote</p>
+                                <p><i class="bi bi-cash-stack text-primary"></i> <strong>Salaire attendu :</strong> XX,XXX - XX,XXX MAD</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <h5><i class="bi bi-link"></i> Vos liens professionnels</h5>
+                            <div class="d-flex flex-wrap gap-3 mt-2">
+                                <a href="#" class="btn btn-outline-primary btn-sm">
+                                    <i class="bi bi-linkedin"></i> LinkedIn
+                                </a>
+                                <a href="#" class="btn btn-outline-dark btn-sm">
+                                    <i class="bi bi-github"></i> GitHub
+                                </a>
+                                <a href="#" class="btn btn-outline-info btn-sm">
+                                    <i class="bi bi-globe"></i> Portfolio
+                                </a>
+                                <a href="#" class="btn btn-outline-success btn-sm">
+                                    <i class="bi bi-file-earmark-text"></i> CV en ligne
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <h5><i class="bi bi-stars"></i> Vos objectifs professionnels</h5>
+                            <div class="card mt-2">
+                                <div class="card-body">
+                                    <p class="mb-0">
+                                        Je recherche un poste de [Poste recherché] dans une entreprise [secteur d'activité] 
+                                        où je pourrais mettre à profit mes compétences en [compétences clés] et contribuer 
+                                        à des projets innovants. Je souhaite évoluer vers [objectif à court/moyen terme] 
+                                        tout en continuant à développer mes compétences en [domaine de développement].
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-md-12">
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <h5><i class="bi bi-eye"></i> Visibilité du profil</h5>
+                                    <p class="text-muted mb-0">Votre profil a été consulté 156 fois ce mois</p>
+                                </div>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="profileVisibility" checked>
+                                    <label class="form-check-label" for="profileVisibility">
+                                        Profil visible pour les recruteurs
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+</div>
+<!-- ========= edit profile ========= -->
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editProfileModalLabel"><%= isComplete ? 'Modifier votre profil' : 'Complétez votre profil' %></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                   <form 
+                    id="editProfileForm"
+                    action="/candidat/profile/update"
+                    method="POST"
+                    enctype="multipart/form-data"
+                     >
+                        <div class="form-section">
+                            <h5 class="form-section-title"><i class="bi bi-person"></i> Informations personnelles</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Nom complet *</label>
+                                         <input type="text" name="firstname" class="form-control" value="<%= user.firstname || 'votre Prenom' %>" required>
+                                         <input type="text" name="lastname" class="form-control" value=" <%= user.lastname || 'votre Nom' %>" required>
+                                    </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Titre professionnel *</label>
+                                        <input type="text" name="poste" class="form-control" value="Votre Titre Professionnel" required>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Email *</label>
+                                        <input type="email" name="email" class="form-control" value="<%= user.email || 'votre.email@example.com' %>" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label class="form-label">Téléphone *</label>
+                                        <input type="tel" name="phone" class="form-control" value="<%= user.phone || '+212XXXXXXXXXX' %>" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label>Photo de profil :*</label>
+                                        <input type="file" name="photo" class="form-control" accept="image/*">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">    
+                                        <label>CV :*</label>
+                                        <input type="file" name="cv" class="form-control" accept=".pdf,.doc,.docx">
+                                    </div>
+                                </div>    
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label class="form-label">Localisation *</label>
+                                <select class="form-select" name="adresse" required>
+                                     <option value="Casablanca" <%= user.adresse === 'Casablanca' ? 'selected' : '' %>>Casablanca</option>
+                                     <option value="Rabat" <%= user.adresse === 'Rabat' ? 'selected' : '' %>>Rabat</option>
+                                     <option value="Marrakech" <%= user.adresse === 'Marrakech' ? 'selected' : '' %>>Marrakech</option>
+                                     <option value="Tanger" <%= user.adresse === 'Tanger' ? 'selected' : '' %>>Tanger</option>
+                                     <option value="Fès" <%= user.adresse === 'Fès' ? 'selected' : '' %>>Fès</option>
+                                     <option value="Agadir" <%= user.adresse === 'Agadir' ? 'selected' : '' %>>Agadir</option>
+              </select>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+            <h5 class="form-section-title"><i class="bi bi-lightning-charge"></i> Compétences</h5>
+            <div class="mb-3">
+              <label class="form-label">Ajouter une compétence</label>
+              <div class="input-group">
+                <input type="text" class="form-control" id="skillInput" placeholder="Ex: React, Node.js, MongoDB...">
+                <button class="btn btn-outline-primary" type="button" id="addSkillBtn">Ajouter</button>
+              </div>
+              <div class="mt-2" id="currentSkills">
+                <% if(user.skills) { %>
+                  <% user.skills.forEach(skill => { %>
+                    <span class="skill-tag"><%= skill %> <i class="bi bi-x remove-skill"></i></span>
+                  <% }) %>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="form-section">
+            <h5 class="form-section-title"><i class="bi bi-globe"></i> Langues</h5>
+            <div class="mb-3">
+              <div class="input-group">
+                <input type="text" class="form-control" id="languageInput" placeholder="Ex: Français, Anglais">
+                <button class="btn btn-outline-primary" type="button" id="addLanguageBtn">Ajouter</button>
+              </div>
+              <div class="mt-2" id="currentLanguages">
+                <% if(user.languages) { %>
+                  <% user.languages.forEach(lang => { %>
+                    <span class="language-tag"><%= lang %> <i class="bi bi-x remove-language"></i></span>
+                  <% }) %>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="form-section">
+            <h5 class="form-section-title"><i class="bi bi-mortarboard"></i> Formations et certifications</h5>
+            <div id="educationList">
+              <% if(user.education && user.education.length > 0) { %>
+                <% user.education.forEach((edu, index) => { %>
+                  <div class="education-item mb-3">
+                    <input type="text" name="education[<%= index %>][diplome]" class="form-control mb-1" placeholder="Diplôme" value="<%= edu.diplome %>">
+                    <input type="text" name="education[<%= index %>][etablissement]" class="form-control mb-1" placeholder="Établissement" value="<%= edu.etablissement %>">
+                    <input type="text" name="education[<%= index %>][annee]" class="form-control mb-1" placeholder="Année" value="<%= edu.annee %>">
+                    <button type="button" class="btn btn-outline-danger remove-education">Supprimer</button>
+                  </div>
+                <% }) %>
+              <% } %>
+            </div>
+            <button type="button" class="btn btn-outline-primary" id="addEducationBtn">+ Ajouter une formation</button>
+          </div>
+
+          <!-- Experience -->
+          <div class="form-section">
+            <h5 class="form-section-title"><i class="bi bi-briefcase"></i> Expérience professionnelle</h5>
+            <div id="experienceList">
+              <% if(user.experience && user.experience.length > 0) { %>
+                <% user.experience.forEach((exp, index) => { %>
+                  <div class="experience-item mb-3">
+                    <input type="text" name="experience[<%= index %>][poste]" class="form-control mb-1" placeholder="Poste" value="<%= exp.poste %>">
+                    <input type="text" name="experience[<%= index %>][entreprise]" class="form-control mb-1" placeholder="Entreprise" value="<%= exp.entreprise %>">
+                    <input type="text" name="experience[<%= index %>][periode]" class="form-control mb-1" placeholder="Mois Année - Mois Année" value="<%= exp.periode %>">
+                    <textarea name="experience[<%= index %>][description]" class="form-control mb-1" placeholder="Description des missions"><%= exp.description %></textarea>
+                    <button type="button" class="btn btn-outline-danger remove-experience">Supprimer</button>
+                  </div>
+                <% }) %>
+              <% } %>
+            </div>
+            <button type="button" class="btn btn-outline-primary" id="addExperienceBtn">+ Ajouter une expérience</button>
+          </div>
+        
+
+                        <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                    <button type="submit" class="btn btn-primary" >Sauvegarder</button>
+                </div>
+                    </form>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<div class="modal fade" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="editProfileModalLabel">
+          <%= isComplete ? 'Modifier votre profil' : 'Complétez votre profil' %>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form id="editProfileForm" action="/candidat/profile/update" method="POST" enctype="multipart/form-data">
+        <div class="modal-body">
+          <!-- Personal Info -->
+          <div class="form-section">
+            <h5 class="form-section-title"><i class="bi bi-person"></i> Informations personnelles</h5>
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Nom complet *</label>
+                <input type="text" name="firstname" class="form-control mb-1" value="<%= user.firstname || '' %>" placeholder="Prénom" required>
+                <input type="text" name="lastname" class="form-control" value="<%= user.lastname || '' %>" placeholder="Nom" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Titre professionnel *</label>
+                <input type="text" name="poste" class="form-control" value="<%= user.poste || '' %>" placeholder="Votre Titre Professionnel" required>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Email *</label>
+                <input type="email" name="email" class="form-control" value="<%= user.email || '' %>" required>
+              </div>
+              <div class="col-md-6 mb-3">
+                <label class="form-label">Téléphone *</label>
+                <input type="tel" name="phone" class="form-control" value="<%= user.phone || '' %>" required>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label>Photo de profil :</label>
+                <input type="file" name="photo" class="form-control" accept="image/*">
+              </div>
+              <div class="col-md-6 mb-3">
+                <label>CV :</label>
+                <input type="file" name="cv" class="form-control" accept=".pdf,.doc,.docx">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Localisation *</label>
+              <select class="form-select" name="adresse" required>
+                <option value="Casablanca" <%= user.adresse === 'Casablanca' ? 'selected' : '' %>>Casablanca</option>
+                <option value="Rabat" <%= user.adresse === 'Rabat' ? 'selected' : '' %>>Rabat</option>
+                <option value="Marrakech" <%= user.adresse === 'Marrakech' ? 'selected' : '' %>>Marrakech</option>
+                <option value="Tanger" <%= user.adresse === 'Tanger' ? 'selected' : '' %>>Tanger</option>
+                <option value="Fès" <%= user.adresse === 'Fès' ? 'selected' : '' %>>Fès</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Skills -->
+          <div class="form-section">
+            <h5 class="form-section-title"><i class="bi bi-lightning-charge"></i> Compétences</h5>
+            <div class="mb-3">
+              <label class="form-label">Ajouter une compétence</label>
+              <div class="input-group">
+                <input type="text" class="form-control" id="skillInput" placeholder="Ex: React, Node.js, MongoDB...">
+                <button class="btn btn-outline-primary" type="button" id="addSkillBtn">Ajouter</button>
+              </div>
+              <div class="mt-2" id="currentSkills">
+                <% if(user.skills) { %>
+                  <% user.skills.forEach(skill => { %>
+                    <span class="skill-tag"><%= skill %> <i class="bi bi-x remove-skill"></i></span>
+                  <% }) %>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Languages -->
+          <div class="form-section">
+            <h5 class="form-section-title"><i class="bi bi-globe"></i> Langues</h5>
+            <div class="mb-3">
+              <div class="input-group">
+                <input type="text" class="form-control" id="languageInput" placeholder="Ex: Français, Anglais">
+                <button class="btn btn-outline-primary" type="button" id="addLanguageBtn">Ajouter</button>
+              </div>
+              <div class="mt-2" id="currentLanguages">
+                <% if(user.languages) { %>
+                  <% user.languages.forEach(lang => { %>
+                    <span class="language-tag"><%= lang %> <i class="bi bi-x remove-language"></i></span>
+                  <% }) %>
+                <% } %>
+              </div>
+            </div>
+          </div>
+
+          <!-- Education -->
+          <div class="form-section">
+            <h5 class="form-section-title"><i class="bi bi-mortarboard"></i> Formations et certifications</h5>
+            <div id="educationList">
+              <% if(user.education && user.education.length > 0) { %>
+                <% user.education.forEach((edu, index) => { %>
+                  <div class="education-item mb-3">
+                    <input type="text" name="education[<%= index %>][diplome]" class="form-control mb-1" placeholder="Diplôme" value="<%= edu.diplome %>">
+                    <input type="text" name="education[<%= index %>][etablissement]" class="form-control mb-1" placeholder="Établissement" value="<%= edu.etablissement %>">
+                    <input type="text" name="education[<%= index %>][annee]" class="form-control mb-1" placeholder="Année" value="<%= edu.annee %>">
+                    <button type="button" class="btn btn-outline-danger remove-education">Supprimer</button>
+                  </div>
+                <% }) %>
+              <% } %>
+            </div>
+            <button type="button" class="btn btn-outline-primary" id="addEducationBtn">+ Ajouter une formation</button>
+          </div>
+
+          <!-- Experience -->
+          <div class="form-section">
+            <h5 class="form-section-title"><i class="bi bi-briefcase"></i> Expérience professionnelle</h5>
+            <div id="experienceList">
+              <% if(user.experience && user.experience.length > 0) { %>
+                <% user.experience.forEach((exp, index) => { %>
+                  <div class="experience-item mb-3">
+                    <input type="text" name="experience[<%= index %>][poste]" class="form-control mb-1" placeholder="Poste" value="<%= exp.poste %>">
+                    <input type="text" name="experience[<%= index %>][entreprise]" class="form-control mb-1" placeholder="Entreprise" value="<%= exp.entreprise %>">
+                    <input type="text" name="experience[<%= index %>][periode]" class="form-control mb-1" placeholder="Mois Année - Mois Année" value="<%= exp.periode %>">
+                    <textarea name="experience[<%= index %>][description]" class="form-control mb-1" placeholder="Description des missions"><%= exp.description %></textarea>
+                    <button type="button" class="btn btn-outline-danger remove-experience">Supprimer</button>
+                  </div>
+                <% }) %>
+              <% } %>
+            </div>
+            <button type="button" class="btn btn-outline-primary" id="addExperienceBtn">+ Ajouter une expérience</button>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+          <button type="submit" class="btn btn-primary">Sauvegarder</button>
+        </div>
+        <% if (typeof message !== 'undefined' && message) { %>
+  <div id="toast" class="<%= type === 'success' ? 'toast-success' : 'toast-error' %>">
+    <%= message %>
+  </div>
+<% } %>
+      </form>
+      
+    </div>
+  </div>
+</div>
+
+<!-- 
+<script>
+let skillCount = 0;
+document.getElementById('addSkillBtn').addEventListener('click', () => {
+  const input = document.getElementById('skillInput');
+  if(input.value.trim() === '') return;
+  const container = document.getElementById('currentSkills');
+  const span = document.createElement('span');
+  span.className = 'skill-tag';
+  span.innerHTML = `${input.value} <i class="bi bi-x remove-skill"></i>`;
+  container.appendChild(span);
+  input.value = '';
+});
+document.getElementById('currentSkills').addEventListener('click', e => {
+  if(e.target.classList.contains('remove-skill')) e.target.parentElement.remove();
+});
+
+let langCount = 0;
+document.getElementById('addLanguageBtn').addEventListener('click', () => {
+  const input = document.getElementById('languageInput');
+  if(input.value.trim() === '') return;
+  const container = document.getElementById('currentLanguages');
+  const span = document.createElement('span');
+  span.className = 'language-tag';
+  span.innerHTML = `${input.value} <i class="bi bi-x remove-language"></i>`;
+  container.appendChild(span);
+  input.value = '';
+});
+document.getElementById('currentLanguages').addEventListener('click', e => {
+  if(e.target.classList.contains('remove-language')) e.target.parentElement.remove();
+});
+
+let eduCount = <%= user.education ? user.education.length : 0 %>;
+document.getElementById('addEducationBtn').addEventListener('click', () => {
+  const container = document.getElementById('educationList');
+  const div = document.createElement('div');
+  div.className = 'education-item mb-3';
+  div.innerHTML = `
+    <input type="text" name="education[${eduCount}][diplome]" class="form-control mb-1" placeholder="Diplôme">
+    <input type="text" name="education[${eduCount}][etablissement]" class="form-control mb-1" placeholder="Établissement">
+    <input type="text" name="education[${eduCount}][annee]" class="form-control mb-1" placeholder="Année">
+    <button type="button" class="btn btn-outline-danger remove-education">Supprimer</button>
+  `;
+  container.appendChild(div);
+  eduCount++;
+});
+document.getElementById('educationList').addEventListener('click', e => {
+  if(e.target.classList.contains('remove-education')) e.target.parentElement.remove();
+});
+
+let expCount = 5;
+document.getElementById('addExperienceBtn').addEventListener('click', () => {
+  const container = document.getElementById('experienceList');
+  const div = document.createElement('div');
+  div.className = 'experience-item mb-3';
+  div.innerHTML = `
+    <input type="text" name="experience[${expCount}][poste]" class="form-control mb-1" placeholder="Poste">
+    <input type="text" name="experience[${expCount}][entreprise]" class="form-control mb-1" placeholder="Entreprise">
+    <input type="text" name="experience[${expCount}][periode]" class="form-control mb-1" placeholder="Mois Année - Mois Année">
+    <textarea name="experience[${expCount}][description]" class="form-control mb-1" placeholder="Description des missions"></textarea>
+    <button type="button" class="btn btn-outline-danger remove-experience">Supprimer</button>
+  `;
+  container.appendChild(div);
+  expCount++;
+});
+document.getElementById('experienceList').addEventListener('click', e => {
+  if(e.target.classList.contains('remove-experience')) e.target.parentElement.remove();
+});
+</script>
+-->
+
+
+</body>
+</html>

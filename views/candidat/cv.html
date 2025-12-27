@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon CV</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="../candidat.css">
+</head>
+<body>
+
+<div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L15 7H21L16.5 11L18 16L12 13.5L6 16L7.5 11L3 7H9L12 2Z" fill="white"/>
+                </svg>
+            </div>
+            <h4 class="mb-0">JobPredicts</h4>
+        </div>
+        
+        <div class="sidebar-menu">
+            <ul>
+                <li><a href="dashboard.html" class="active" data-tab="dashboard"><i class="bi bi-speedometer2"></i> Tableau de bord</a></li>
+                <li><a href="offres.html" data-tab="offres"><i class="bi bi-search"></i> Trouver des offres</a></li>
+                <li><a href="candidatures.html" data-tab="applications"><i class="bi bi-briefcase"></i> Mes candidatures</a></li>
+                <li><a href="cv.html" data-tab="cv"><i class="bi bi-file-earmark"></i> Mon CV</a></li>
+                <li><a href="messages.html" data-tab="messages"><i class="bi bi-envelope"></i> Messages</a></li>
+                <li><a href="profile.html" data-tab="profile"><i class="bi bi-person"></i> Mon profil</a></li>
+                <li><a href="securite.html" data-tab="securite"><i class="bi bi-shield-check"></i> Sécurité</a></li>
+                <li><a href="aide.html" data-tab="aide"><i class="bi bi-question-circle"></i> Aide</a></li>
+            </ul>
+        </div>
+    </div>
+
+<div class="main-content">
+    <div class="top-bar">
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="bi bi-list"></i>
+            </button>
+            
+            <div class="search-bar">
+                <i class="bi bi-search"></i>
+                <input type="text" placeholder="Rechercher des offres...">
+            </div>
+            
+            <div class="top-bar-actions">
+                <!-- Menu déroulant des notifications -->
+                <div class="dropdown">
+                    <div class="notification-icon" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="dropdown-menu dropdown-menu-end notification-dropdown">
+                        <div class="notification-header">
+                            <h6 class="mb-0">Notifications</h6>
+                            <a href="#" class="text-primary small">Tout marquer comme lu</a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <div class="notification-list">
+                            <a href="#" class="dropdown-item notification-item unread">
+                                <div class="notification-icon bg-primary">
+                                    <i class="bi bi-briefcase"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="mb-0"><strong>Nouvelle offre correspondante</strong></p>
+                                    <small>Développeur React Senior chez TechCorp - 95% de compatibilité</small>
+                                    <small class="text-muted">Il y a 2 heures</small>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item notification-item unread">
+                                <div class="notification-icon bg-success">
+                                    <i class="bi bi-calendar-check"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="mb-0"><strong>Entretien programmé</strong></p>
+                                    <small>Entretien avec DataTech Labs le 25 Jan à 14h</small>
+                                    <small class="text-muted">Hier à 15:30</small>
+                                </div>
+                            </a>
+                            <a href="#" class="dropdown-item notification-item">
+                                <div class="notification-icon bg-warning">
+                                    <i class="bi bi-envelope"></i>
+                                </div>
+                                <div class="notification-content">
+                                    <p class="mb-0"><strong>Nouveau message</strong></p>
+                                    <small>Sarah Martin de TechSolutions vous a envoyé un message</small>
+                                    <small class="text-muted">15 Jan</small>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-item text-center">
+                            <i class="bi bi-bell"></i> Voir toutes les notifications
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Profil utilisateur avec dropdown -->
+                <div class="user-profile dropdown">
+                    <div class="d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=100&q=80" class="user-avatar" alt="Profile">
+                        <span class="d-none d-md-inline">Votre Nom</span>
+                        <i class="bi bi-chevron-down"></i>
+                    </div>
+                    <div class="dropdown-menu dropdown-menu-end">
+                        <div class="dropdown-header">
+                            <h6>Votre Nom Complet</h6>
+                            <small>votre.email@exemple.com</small>
+                        </div>
+                        <div class="dropdown-divider"></div>
+                        <a class="dropdown-item text-danger" href="#">
+                            <i class="bi bi-box-arrow-right"></i> Déconnexion
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <div class="content-area">
+        <div  class="tab-content active">
+                <h2 class="page-title">Mon CV</h2>
+                
+                <div class="cv-upload-section">
+                    <h4 class="section-title">
+                        <i class="bi bi-upload"></i> Télécharger un CV
+                    </h4>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                        <h5>Glissez-déposez votre CV ici</h5>
+                        <p class="text-muted">Formats acceptés: PDF, DOC, DOCX (max. 10MB)</p>
+                        <input type="file" id="cvUpload" accept=".pdf,.doc,.docx" style="display: none;">
+                        <button class="btn btn-primary mt-2" >
+                            <i class="bi bi-folder2-open"></i> Parcourir les fichiers
+                        </button>
+                    </div>
+                    
+                    <h5 class="mt-4 mb-3">Mes CVs</h5>
+                    <div class="cv-list">
+                        <div class="cv-item">
+                            <div class="cv-info">
+                                <div class="cv-icon">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">CV_VotreNom_2025.pdf</h6>
+                                    <small class="text-muted">Téléchargé le 15 Jan 2025 | 1.2 MB</small>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> Voir
+                                </button>
+                                <button class="btn btn-sm btn-outline-success" data-bs-toggle="modal" data-bs-target="#cvAnalysisModal">
+                                    <i class="bi bi-graph-up"></i> Analyser
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="cv-item">
+                            <div class="cv-info">
+                                <div class="cv-icon">
+                                    <i class="bi bi-file-earmark-word"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">CV_VotreNom_FR.docx</h6>
+                                    <small class="text-muted">Téléchargé le 10 Jan 2025 | 850 KB</small>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> Voir
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" disabled>
+                                    <i class="bi bi-graph-up"></i> Analysé
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="cv-item">
+                            <div class="cv-info">
+                                <div class="cv-icon">
+                                    <i class="bi bi-file-earmark-pdf"></i>
+                                </div>
+                                <div>
+                                    <h6 class="mb-1">CV_VotreNom_EN.pdf</h6>
+                                    <small class="text-muted">Téléchargé le 5 Jan 2025 | 980 KB</small>
+                                </div>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> Voir
+                                </button>
+                                <button class="btn btn-sm btn-outline-success">
+                                    <i class="bi bi-graph-up"></i> Analyser
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="analysis-results">
+                    <h4 class="section-title">
+                        <i class="bi bi-graph-up"></i> Analyse de votre CV
+                    </h4>
+                    
+                    <div class="analysis-score">
+                        <div class="analysis-score-circle score-excellent">92%</div>
+                        <h4>Excellent !</h4>
+                        <p class="text-muted">Votre CV est bien optimisé pour les offres de développement</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="analysis-section">
+                                <h5 class="analysis-section-title"><i class="bi bi-check-circle text-success"></i> Points forts</h5>
+                                <div class="strength-item">
+                                    <i class="bi bi-check-circle"></i>
+                                    <div>
+                                        <strong>Compétences techniques complètes</strong>
+                                        <p class="mb-0">Votre CV contient toutes les compétences recherchées</p>
+                                    </div>
+                                </div>
+                                <div class="strength-item">
+                                    <i class="bi bi-check-circle"></i>
+                                    <div>
+                                        <strong>Expérience progressive</strong>
+                                        <p class="mb-0">Votre parcours montre une progression claire</p>
+                                    </div>
+                                </div>
+                                <div class="strength-item">
+                                    <i class="bi bi-check-circle"></i>
+                                    <div>
+                                        <strong>Certifications pertinentes</strong>
+                                        <p class="mb-0">Vos certifications augmentent votre crédibilité technique</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="analysis-section">
+                                <h5 class="analysis-section-title"><i class="bi bi-exclamation-triangle text-warning"></i> Points à améliorer</h5>
+                                <div class="weakness-item">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    <div>
+                                        <strong>Projets personnels manquants</strong>
+                                        <p class="mb-0">Ajoutez des liens vers votre portfolio GitHub ou projets open source</p>
+                                    </div>
+                                </div>
+                                <div class="weakness-item">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    <div>
+                                        <strong>Chiffres concrets</strong>
+                                        <p class="mb-0">Ajoutez plus de métriques quantifiables à vos expériences</p>
+                                    </div>
+                                </div>
+                                <div class="weakness-item">
+                                    <i class="bi bi-exclamation-triangle"></i>
+                                    <div>
+                                        <strong>Compétences soft skills</strong>
+                                        <p class="mb-0">Mentionnez vos compétences en leadership et travail d'équipe</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-section">
+                        <h5 class="analysis-section-title"><i class="bi bi-lightbulb"></i> Recommandations</h5>
+                        <ul class="list-unstyled">
+                            <li class="mb-2"><i class="bi bi-arrow-right-short text-primary"></i> Ajoutez des liens vers votre portfolio GitHub avec 5-10 projets pertinents</li>
+                            <li class="mb-2"><i class="bi bi-arrow-right-short text-primary"></i> Quantifiez vos réalisations (ex: "Réduction du temps de chargement de 40%")</li>
+                            <li class="mb-2"><i class="bi bi-arrow-right-short text-primary"></i> Ajoutez une section "Projets personnels" ou "Contributions open source"</li>
+                            <li><i class="bi bi-arrow-right-short text-primary"></i> Créez une version anglaise de votre CV pour les entreprises internationales</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="alert alert-info mt-4">
+                        <i class="bi bi-info-circle"></i>
+                        <strong>Conseil :</strong> Les recruteurs passent en moyenne 7 secondes sur un CV. Assurez-vous que vos informations les plus importantes sont visibles immédiatement.
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

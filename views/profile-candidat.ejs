@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Candidat</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Profile CSS -->
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+
+<body>
+
+<!-- ========= HEADER ========= -->
+<header>
+    <h1 class="logo">JobPredict</h1>
+    <nav>
+      <ul>
+        <li><a href="clienthome.html"><i class="fas fa-home"></i></a></li>
+        <li><a href="profil.html"  class="active"><i class="fas fa-user"></i></a></li>
+        <li><a href="messages.html"><i class="fas fa-envelope"></i></a></li>
+        <li><a href="predire.html"><i class="fas fa-chart-line"></i></a></li>
+      </ul>
+    </nav>
+  </header>
+
+<!-- ========= PROFILE LAYOUT ========= -->
+<main class="profile-container">
+
+  <!-- Sidebar Card -->
+  <aside class="sidebar-card">
+  <div class="profile-photo-section">
+<% if (user.photo) { %>
+    <img id="user-photo" src="/uploads/photos/<%= user.photo %>" alt="Photo de profil">
+  <% } else { %>
+    <img id="user-photo" src="/images/default.png" alt="Photo par défaut">
+  <% } %>    <label for="photo-input" class="photo-edit-btn">
+      <i class="fas fa-camera"></i>
+    </label>
+    <input type="file" id="photo-input" accept="image/*" hidden>
+  </div>
+
+  <h2 id="user-name"><%= user.firstname %> <%= user.lastname %></h2>
+  <p id="user-role"><%= user.role %></p>
+
+  <!-- Updated Side Info -->
+  <div class="side-info">
+
+    <p><i class="fas fa-envelope"></i> <span id="user-email"><%= user.email %></span></p>
+
+    <p><i class="fas fa-phone"></i> <span id="user-phone"><%= user.phone %></span></p>
+
+    <p><i class="fas fa-calendar"></i> 
+      <span id="user-birthdate">Non renseignée</span>
+    </p>
+
+    <p><i class="fas fa-flag"></i> 
+      <span id="user-nationality"><%= user.adresse %></span>
+    </p>
+
+    <p><i class="fas fa-users"></i> 
+      <span id="user-family">Non renseignée</span>
+    </p>
+
+  </div>
+
+  <button id="openModal" class="sidebar-btn">
+    <i class="fas fa-pen"></i><%= isComplete ? "Modifier Profil" : "Compléter Profil" %>
+  </button>
+</aside>
+
+
+  <!-- Main Profile Content -->
+  <section class="profile-details">
+
+    <h3>Informations Professionnelles</h3>
+
+    <div class="card-section">
+      <h4><i class="fas fa-file"></i> CV</h4>
+      <% if (user.cv) { %>
+    <a href="/uploads/cvs/<%= user.cv %>" target="_blank">
+      Voir mon CV
+    </a>
+  <% } else { %>
+    <p>Aucun CV uploadé</p>
+  <% } %>
+    </div>
+
+    <div class="card-section">
+      <h4><i class="fas fa-lightbulb"></i> Hard Skills</h4>
+      <p id="user-skills">Aucune compétence ajoutée</p>
+    </div>
+
+    <div class="card-section">
+      <h4><i class="fas fa-briefcase"></i> Soft Skills</h4>
+      <p id="user-softskills">Aucune compétence ajoutée</p>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ========= MODAL EDIT ========= -->
+<div class="modal" id="editModal">
+  <div class="modal-content">
+
+    <h3>
+      <%= isComplete ? 'Modifier votre profil' : 'Complétez votre profil' %>
+    </h3>
+
+    <form 
+      action="/profile/candidat/update" 
+      method="POST" 
+      enctype="multipart/form-data"
+    >
+
+      <label>Prénom :</label>
+      <input 
+        type="text" 
+        name="firstname"
+        value="<%= user.firstname || '' %>" 
+        required
+      >
+
+      <label>Nom :</label>
+      <input 
+        type="text" 
+        name="lastname"
+        value="<%= user.lastname || '' %>" 
+        required
+      >
+
+      <label>Email :</label>
+      <input 
+        type="email" 
+        value="<%= user.email %>" 
+        disabled
+      >
+
+      <label>Téléphone :</label>
+      <input 
+        type="text" 
+        name="phone"
+        value="<%= user.phone || '' %>" 
+        required
+      >
+      <label>Adresse :</label>
+      <input 
+        type="text" 
+        name="adresse"
+        value="<%= user.adresse || '' %>" 
+        required
+      >
+
+      <label>Photo de profil :</label>
+      <input type="file" name="photo" accept="image/*">
+
+      <label>CV :</label>
+      <input type="file" name="cv" accept=".pdf,.doc,.docx">
+
+      <div class="modal-actions">
+        <button type="submit" class="save-btn">
+          <%= isComplete ? 'Enregistrer les modifications' : 'Enregistrer le profil' %>
+        </button>
+
+        <button type="button" id="closeModal" class="cancel-btn">
+          Annuler
+        </button>
+      </div>
+
+
+    </form>
+
+  </div>
+</div>
+<!-- ========= SCRIPTS ========= -->
+
+<script src="/js/profile.js"></script>
+
+</body>
+</html>

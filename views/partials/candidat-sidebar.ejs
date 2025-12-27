@@ -1,0 +1,24 @@
+<div class="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L15 7H21L16.5 11L18 16L12 13.5L6 16L7.5 11L3 7H9L12 2Z" fill="white"/>
+            </svg>
+        </div>
+        <h4 class="mb-0">JobPredicts</h4>
+    </div>
+    
+    <div class="sidebar-menu">
+        <ul>
+            <li><a href="/candidat/dashboard" class="<%= activeTab === 'dashboard' ? 'active' : '' %>"><i class="bi bi-speedometer2"></i> Tableau de bord</a></li>
+            <li><a href="/candidat/offres" class="<%= activeTab === 'offres' ? 'active' : '' %>"><i class="bi bi-search"></i> Trouver des offres</a></li>
+            <li><a href="/candidat/candidatures" class="<%= activeTab === 'applications' ? 'active' : '' %>"><i class="bi bi-briefcase"></i> Mes candidatures</a></li>
+            <li><a href="/candidat/cv" class="<%= activeTab === 'cv' ? 'active' : '' %>"><i class="bi bi-file-earmark"></i> Mon CV</a></li>
+            <li><a href="/candidat/messages" class="<%= activeTab === 'messages' ? 'active' : '' %>"><i class="bi bi-envelope"></i> Messages</a></li>
+            <li><a href="/candidat/profile" class="<%= activeTab === 'profile' ? 'active' : '' %>"><i class="bi bi-person"></i> Mon profil</a></li>
+            <li><a href="/candidat/securite" class="<%= activeTab === 'securite' ? 'active' : '' %>"><i class="bi bi-shield-check"></i> Sécurité</a></li>
+            <li><a href="/candidat/aide" class="<%= activeTab === 'aide' ? 'active' : '' %>"><i class="bi bi-question-circle"></i> Aide</a></li>
+        </ul>
+    </div>
+</div>
+

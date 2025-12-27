@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: jobpredict_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-rootpassword}
+      MYSQL_DATABASE: ${DB_NAME:-jobpredict}
+      MYSQL_USER: ${DB_USER:-jobuser}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-jobpass}
+    command: --default-authentication-plugin=mysql_native_password
+    ports:
+      - "${DB_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./mysql-init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-rootpassword}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - jobpredict_network
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    restart: always
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      MYSQL_ROOT_PASSWORD: rootpassword
+    ports:
+      - "8080:80"
+    networks:
+      - jobpredict_network
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: jobpredict_app
+    restart: unless-stopped
+    environment:
+      NODE_ENV: ${NODE_ENV:-production}
+      DATABASE_HOST: db
+      DATABASE_USER: ${DB_USER:-jobuser}
+      DATABASE_PASSWORD: ${DB_PASSWORD:-jobpass}
+      DATABASE: ${DB_NAME:-jobpredict}
+      JWT_SECRET: ${JWT_SECRET:-your-secret-key-change-in-production}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-7d}
+      JWT_COOKIE_EXPIRES: ${JWT_COOKIE_EXPIRES:-7}
+      PORT: 3000
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - .:/app
+      - ./public/uploads:/app/public/uploads
+      - ./views:/app/views
+      - ./public:/app/public
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - jobpredict_network
+    command: sh -c "sleep 5 && npx knex migrate:latest && node app.js"
+
+networks:
+  jobpredict_network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
+

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JobPredict — Inscription</title>
+  <link rel="stylesheet" href="/css/authentification.css" />
+</head>
+<body>
+<header class="navbar fixed-top transparent">
+  <div class="container flex-row justify-between align-center">
+    <a href="/" class="logo">JobPredicts</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="left">
+    <div class="logo">JobPredict</div>
+    <div class="subtitle">
+      Créez un compte pour rejoindre la plateforme JobPredict et bénéficiez d’un profil complet.
+    </div>
+  </div>
+
+  <div class="right">
+    <div>
+      <h2>Inscription</h2>
+      <p class="muted">Remplissez vos informations pour commencer</p>
+    </div>
+
+    <form action="/auth/register" method="POST"  id="register-form" enctype="multipart/form-data">
+      <!-- Rôle -->
+      <div>
+        <label>Rôle</label>
+        <div class="role-toggle">
+          <input type="radio" id="role-user" name="role" value="candidat" <%= old?.role === 'candidat' ? 'checked' : '' %> checked />
+          <label for="role-user" class="toggle-btn">Candidat</label>
+
+          <input type="radio" id="role-employer" name="role" value="employeur" <%= old?.role === 'employeur' ? 'checked' : '' %> />
+          <label for="role-employer" class="toggle-btn">Employeur</label>
+        </div>
+      </div>
+
+      <!-- Nom et Prénom -->
+      <div class="row">
+        <div style="flex:1">
+          <label for="firstname">Prénom</label>
+          <input id="firstname" type="text" name="firstname" value="<%= old?.firstname || '' %>" placeholder="Ex: Elmahdi" required />
+        </div>
+        <div style="flex:1">
+          <label for="lastname">Nom</label>
+          <input id="lastname" type="text" name="lastname" value="<%= old?.lastname || '' %>" placeholder="Ex: Naboulsi" required />
+        </div>
+      </div>
+
+      <!-- Email & Téléphone -->
+      <div>
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" value="<%= old?.email || '' %>" placeholder="votre@email.com" required />
+      </div>
+      <div>
+        <label for="phone">Téléphone</label>
+        <input id="phone" type="tel" name="phone" value="<%= old?.phone || '' %>" placeholder="+212 6 00 00 00 00" pattern="^(\+?\d{8,15})$" required />
+      </div>
+
+      <!-- Mot de passe -->
+      <div class="row">
+        <div style="flex:1">
+          <label for="password">Mot de passe</label>
+          <input id="password" type="password" name="password" placeholder="••••••••" required minlength="6" />
+        </div>
+        <div style="flex:1">
+          <label for="passwordConfirm">Confirmer mot de passe</label>
+          <input id="passwordConfirm" type="password" name="passwordConfirm" placeholder="••••••••" required />
+        </div>
+      </div>
+
+      <div class="form-group">
+          <label for="photo">Upload Photo:</label>
+          <input type="file" id="photo" name="photo" accept="image/*">
+        </div>
+      <!-- Candidat Fields -->
+      <div id="candidatFields" style="display:none;">
+        
+        <div class="form-group">
+          <label for="cv">Upload CV:</label>
+          <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx">
+        </div>
+      </div>
+
+      <!-- Employeur Fields -->
+      <div id="employeurFields" style="display:none;">
+        <div class="form-group">
+          <label for="company_name">Nom de l'entreprise</label>
+          <input type="text" id="company_name" name="company_name" value="<%= old?.company_name || '' %>" placeholder="Ex: MyCompany" />
+        </div>
+        <div class="form-group">
+          <label for="company_type">type de l'entreprise</label>
+          <input type="text" id="company_type" name="company_type" value="<%= old?.company_type || '' %>" placeholder="Ex: 50 employés" />
+        </div>
+      </div>
+
+      <div id="reg-error" class="error" style="display:none"></div>
+
+      <div style="display:flex;gap:10px;align-items:center;margin-top:6px">
+        <button type="submit" class="btn">Créer un compte</button>
+        <a href="/login" class="small-link">J'ai déjà un compte</a>
+      </div>
+    </form>
+
+    <% if (message) { %>
+      <div id="toast" class="<%= type === 'success' ? 'toast-success' : 'toast-error' %>"><%= message %></div>
+    <% } %>
+  </div>
+</div>
+
+<script>
+function toggleFields() {
+  const role = document.querySelector('input[name="role"]:checked').value;
+  document.getElementById('candidatFields').style.display = role === 'candidat' ? 'block' : 'none';
+  document.getElementById('employeurFields').style.display = role === 'employeur' ? 'block' : 'none';
+}
+// Initial toggle
+toggleFields();
+
+// Add event listeners for role radio buttons
+document.querySelectorAll('input[name="role"]').forEach(radio => {
+  radio.addEventListener('change', toggleFields);
+});
+
+// Toast auto-hide
+setTimeout(() => {
+    const toast = document.getElementById('toast');
+    if (toast) {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 300);
+    }
+}, 3000);
+</script>
+</body>
+</html>

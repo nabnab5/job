@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>JobPredict — Connexion</title>
+  <link rel="stylesheet" href="css/authentification.css" />
+</head>
+<body>
+    <header class="navbar fixed-top transparent">
+        <div class="container flex-row justify-between align-center">
+            <a href="/" class="logo">Jobpredicts</a>
+        </div>
+    </header>
+       
+       
+  <div class="auth-wrap">
+    <div class="auth-left">
+      <div class="brand">JobPredict</div>
+      <div class="hero">Accédez aux meilleures offres et recevez une invitation d'entretien directement depuis les recruteurs.</div>
+      <div class="footer-note">Conçu pour les étudiants — Plateforme distribuée avec analyse intelligente de CV.</div>
+    </div>
+
+    <div class="auth-right">
+      <div>
+        <h2>Connexion</h2>
+        <p class="lead">Entrez vos identifiants pour accéder à votre compte</p>
+      </div>
+
+      <form action="/login" method="POST" id="login-form" novalidate>
+        <div class="input">
+          <label for="email">Email</label>
+          <input id="email" type="email" name="email" value="<%= old?.email || '' %>" placeholder="votre@email.com" required />
+        </div>
+
+        <div class="input">
+          <label for="password">Mot de passe</label>
+          <input id="password" type="password" name="password" placeholder="••••••••" required minlength="6" />
+        </div>
+
+        <div class="row">
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px">
+            <input id="remember" type="checkbox" /> Se souvenir de moi
+          </label>
+          <a class="small-link" href="#">Mot de passe oublié ?</a>
+        </div>
+
+        <div id="login-error" class="error" style="display:none"></div>
+
+        <div style="display:flex;gap:10px;align-items:center">
+          <button type="submit" class="btn">Se connecter</button>
+          <a href="/register" class="btn secondary">S'inscrire</a>
+        </div>
+
+        
+      </form>
+      <% if (message) { %>
+  <div id="toast" class="<%= type === 'success' ? 'toast-success' : 'toast-error' %>"><%= message %></div>
+<% } %>
+    </div>
+  </div>
+
+<script>
+    setTimeout(() => {
+        const toast = document.getElementById('toast');
+        if (toast) {
+            toast.style.opacity = '0';
+            setTimeout(() => toast.remove(), 300);
+        }
+    }, 3000);
+</script>
+</body>
+</html>

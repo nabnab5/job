@@ -1,0 +1,48 @@
+<div class="top-bar">
+    <button class="sidebar-toggle" id="sidebarToggle">
+        <i class="bi bi-list"></i>
+    </button>
+    
+    <div class="search-bar">
+        <i class="bi bi-search"></i>
+        <input type="text" placeholder="Rechercher des offres...">
+    </div>
+    
+    <div class="top-bar-actions">
+        <div class="user-profile dropdown">
+            <div class="d-flex align-items-center gap-2" data-bs-toggle="dropdown" aria-expanded="false">
+                <% if (candidat && candidat.photo) { %>
+                    <img src="/uploads/photos/<%= candidat.photo %>" class="user-avatar" alt="Profile">
+                <% } else { %>
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&q=80" class="user-avatar" alt="Profile">
+                <% } %>
+                <span class="d-none d-md-inline">
+                    <% if (candidat) { %>
+                        <%= candidat.firstname || '' %> <%= candidat.lastname || '' %>
+                    <% } else { %>
+                        Utilisateur
+                    <% } %>
+                </span>
+                <i class="bi bi-chevron-down"></i>
+            </div>
+            <div class="dropdown-menu dropdown-menu-end">
+                <div class="dropdown-header">
+                    <h6>
+                        <% if (candidat) { %>
+                            <%= candidat.firstname || '' %> <%= candidat.lastname || '' %>
+                        <% } %>
+                    </h6>
+                    <small><%= user ? user.email : '' %></small>
+                </div>
+                <div class="dropdown-divider"></div>
+                <a class="dropdown-item" href="/candidat/profile">
+                    <i class="bi bi-person"></i> Mon profil
+                </a>
+                <a class="dropdown-item text-danger" href="/logout">
+                    <i class="bi bi-box-arrow-right"></i> Déconnexion
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+

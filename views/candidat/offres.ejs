@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Trouver des offres</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/candidat.css">
+</head>
+<body>
+
+<%- include('../partials/candidat-sidebar', { activeTab: 'offres', candidat: candidat, user: user }) %>
+
+<div class="main-content">
+    <%- include('../partials/candidat-topbar', { candidat: candidat, user: user }) %>
+    
+    <div class="content-area">
+        <div id="offres" class="tab-content active">
+            <h2 class="page-title">Trouver des offres d'emploi</h2>
+            
+            <% if (message) { %>
+                <div class="alert alert-<%= type === 'error' ? 'danger' : 'info' %> alert-dismissible fade show" role="alert">
+                    <%= message %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <% } %>
+            
+            <div class="filter-section">
+                <h5 class="form-section-title"><i class="bi bi-funnel"></i> Filtres de recherche</h5>
+                <form method="GET" action="/candidat/offres" class="filter-row">
+                    <div class="filter-group">
+                        <label class="form-label">Mots-clés</label>
+                        <input type="text" name="search" class="form-control" value="<%= typeof search !== 'undefined' ? search : '' %>" placeholder="Développeur, Designer...">
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Localisation</label>
+                        <input type="text" name="location" class="form-control" value="<%= typeof location !== 'undefined' ? location : '' %>" placeholder="Casablanca, Rabat...">
+                    </div>
+                    <div class="filter-group">
+                        <label class="form-label">Type de contrat</label>
+                        <select name="type" class="form-select">
+                            <option value="">Tous les types</option>
+                            <option value="CDI" <%= typeof type !== 'undefined' && type === 'CDI' ? 'selected' : '' %>>CDI</option>
+                            <option value="CDD" <%= typeof type !== 'undefined' && type === 'CDD' ? 'selected' : '' %>>CDD</option>
+                            <option value="Freelance" <%= typeof type !== 'undefined' && type === 'Freelance' ? 'selected' : '' %>>Freelance</option>
+                            <option value="Stage" <%= typeof type !== 'undefined' && type === 'Stage' ? 'selected' : '' %>>Stage</option>
+                        </select>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn btn-primary">Appliquer</button>
+                        <a href="/candidat/offres" class="btn btn-outline-secondary">Réinitialiser</a>
+                    </div>
+                </form>
+            </div>
+            
+            <h4 class="section-title">
+                <i class="bi bi-briefcase"></i> Toutes les offres (<%= offers ? offers.length : 0 %>)
+            </h4>
+            
+            <% if (offers && offers.length > 0) { %>
+            <div class="job-offers-list">
+                <% offers.forEach(offer => { %>
+                <div class="job-card">
+                    <% if (offer.company_logo) { %>
+                        <img src="/uploads/photos/<%= offer.company_logo %>" class="company-logo" alt="<%= offer.company_name %>">
+                    <% } else { %>
+                        <div class="company-logo-placeholder"><i class="bi bi-building"></i></div>
+                    <% } %>
+                    
+                    <div class="job-content">
+                        <div class="job-header">
+                            <div class="job-info">
+                                <h5><%= offer.title %></h5>
+                                <p class="text-muted mb-1">📍 <%= offer.location || 'Non spécifié' %> | <%= offer.type || 'Non spécifié' %></p>
+                                <p class="company-name"><%= offer.company_name %></p>
+                            </div>
+                        </div>
+                        
+                        <p><%= offer.description ? (offer.description.length > 200 ? offer.description.substring(0, 200) + '...' : offer.description) : 'Aucune description disponible' %></p>
+                        
+                        <% if (offer.salary_range) { %>
+                            <p class="text-primary"><strong>Salaire:</strong> <%= offer.salary_range %></p>
+                        <% } %>
+                        
+                        <div class="job-footer">
+                            <div>
+                                <small class="text-muted">Publié le <%= new Date(offer.created_at).toLocaleDateString('fr-FR') %></small>
+                            </div>
+                            <div class="action-buttons">
+                                <a href="/candidat/offres/<%= offer.id %>" class="btn btn-sm btn-outline-primary">Voir détails</a>
+                                <% if (offer.hasApplied) { %>
+                                    <button class="btn btn-sm btn-secondary" disabled>Déjà postulé</button>
+                                <% } else { %>
+                                    <button class="btn btn-sm btn-success apply-job-btn" data-job-id="<%= offer.id %>">Postuler</button>
+                                <% } %>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <% }); %>
+            </div>
+            <% } else { %>
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle"></i> Aucune offre disponible pour le moment.
+                </div>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<!-- Apply Modal -->
+<div class="modal fade" id="applyModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Postuler à cette offre</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="applyForm">
+                    <input type="hidden" id="jobId" name="job_id">
+                    <div class="mb-3">
+                        <label for="coverLetter" class="form-label">Lettre de motivation (optionnelle)</label>
+                        <textarea class="form-control" id="coverLetter" name="cover_letter" rows="5" placeholder="Écrivez votre lettre de motivation..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <button type="button" class="btn btn-primary" id="submitApply">Envoyer la candidature</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.querySelectorAll('.apply-job-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const jobId = this.getAttribute('data-job-id');
+            document.getElementById('jobId').value = jobId;
+            const modal = new bootstrap.Modal(document.getElementById('applyModal'));
+            modal.show();
+        });
+    });
+
+    document.getElementById('submitApply').addEventListener('click', function() {
+        const form = document.getElementById('applyForm');
+        const formData = new FormData(form);
+        
+        fetch('/candidat/apply', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                job_id: formData.get('job_id'),
+                cover_letter: formData.get('cover_letter')
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                alert(data.message);
+                location.reload();
+            } else {
+                alert(data.message || 'Erreur lors de la candidature');
+            }
+        })
+        .catch(err => {
+            console.error('Error:', err);
+            alert('Erreur lors de la candidature');
+        });
+    });
+</script>
+</body>
+</html>
+

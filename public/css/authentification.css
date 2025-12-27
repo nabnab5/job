@@ -1,0 +1,337 @@
+/* ========== authentification.css ========== */
+body {
+  font-family: 'Poppins', sans-serif;
+  background: url('background.png') no-repeat center center fixed;
+  background-size: cover;
+  height: 100vh;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 8%;
+}
+:root {
+  --primary: #2563eb;
+  --muted: #f5f7fb;
+  --card: #fff;
+  --accent: #eaf1ff;
+  --text: #1e293b;
+  --soft: #e4e6eb;
+  --success: #22c55e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+}
+.navbar {
+  position: fixed;
+    padding: 1rem 0;
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.navbar.fixed-top {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+.navbar.transparent {
+    /* Fond bleu foncé (0A1931) avec une opacité de 10% */
+    background-color: rgba(10, 25, 49, 0.1); 
+}
+.logo {
+  margin-left: 8%;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--color-white);
+    text-decoration: none;
+}
+
+
+/* ========= AUTH WRAPPER ========= */
+.auth-wrap, .wrap {
+  display: flex;
+  width: 95%;
+  max-width: 940px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  background: var(--card);
+}
+
+/* ========= LEFT PANEL ========= */
+.auth-left, .left {
+  flex: 1;
+  background: linear-gradient(180deg, rgba(37,99,235,0.95), #1d4ed8);
+  color: #fff;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.brand, .logo {
+  font-weight: 800;
+  font-size: 28px;
+  letter-spacing: 0.3px;
+}
+
+.hero, .subtitle {
+  font-size: 18px;
+  max-width: 320px;
+  line-height: 1.4;
+  opacity: 0.95;
+}
+
+.footer-note {
+  font-size: 13px;
+  color: #d1d5db;
+  margin-top: 8px;
+}
+
+/* ========= RIGHT PANEL ========= */
+.auth-right, .right {
+  flex: 1;
+  background: var(--card);
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+h2 {
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+p.lead, .muted {
+  color: #64748b;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 13px;
+  color: #334155;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+input[type="tel"],
+select {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--soft);
+  outline: none;
+  font-size: 14px;
+  background: #fbfdff;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+input:focus, select:focus {
+  box-shadow: 0 6px 18px rgba(37,99,235,0.08);
+  border-color: var(--primary);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+.form-group {
+    margin-bottom: 20px;
+}
+input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+input[type="file"]:hover {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0,123,255,0.3);
+}
+/* ========= BUTTONS ========= */
+.btn {
+  background: var(--primary);
+  color: white;
+  padding: 11px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background 0.3s;
+  text-decoration: none;
+}
+
+.btn:hover {
+  background: #1e40af;
+}
+
+.btn.secondary {
+  background: transparent;
+  border: 1px solid var(--soft);
+  color: var(--text);
+}
+
+.oauth {
+  display: flex;
+  gap: 8px;
+}
+
+.error {
+  color: #e11d48;
+  font-size: 13px;
+  padding: 4px 0;
+}
+
+.small-link {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.footer-note {
+  font-size: 13px;
+  color: #94a3b8;
+  margin-top: 6px;
+}
+
+.role-toggle input[type="radio"] {
+  display: none
+}
+.toggle-btn {
+    display: inline-block;
+    padding: 10px 25px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #f5f5f5;
+    color: #333;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    margin-right: 10px;
+}
+/* Active state when radio is checked */
+.role-toggle input[type="radio"]:checked + .toggle-btn {
+    background-color: #090909;
+    color: #fff;
+    border-color: #555;
+}
+
+/* Hover effect */
+.toggle-btn:hover {
+    background-color: #e0e0e0;
+}
+.auth-container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 40px;
+  width: 350px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+/* ========= RESPONSIVE ========= */
+@media (max-width: 780px) {
+  .auth-wrap, .wrap {
+    flex-direction: column;
+  }
+
+  .auth-left, .left {
+    padding: 28px;
+    text-align: center;
+  }
+
+  .auth-right, .right {
+    padding: 24px;
+  }
+}
+/* ========= TOAST NOTIFICATION ========= */
+.toast-success {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #2ecc71;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 1000;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.toast-error {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #e74c3c;
+    color: #fff;
+    padding: 14px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: slideIn 0.4s ease;
+}
+
+/* Optional shake effect */
+.toast-error.shake {
+    animation: shake 0.4s;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-4px); }
+    50% { transform: translateX(4px); }
+    75% { transform: translateX(-4px); }
+    100% { transform: translateX(0); }
+}

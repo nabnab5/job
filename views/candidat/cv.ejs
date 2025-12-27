@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Mon CV</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/candidat.css">
+</head>
+<body>
+
+<%- include('../partials/candidat-sidebar', { activeTab: 'cv', candidat: candidat, user: user }) %>
+
+<div class="main-content">
+    <%- include('../partials/candidat-topbar', { candidat: candidat, user: user }) %>
+    
+    <div class="content-area">
+        <div id="cv" class="tab-content active">
+            <h2 class="page-title">Mon CV</h2>
+            
+            <% if (message) { %>
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    <%= message %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <% } %>
+            
+            <% if (error) { %>
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <%= error %>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            <% } %>
+            
+            <div class="profile-card">
+                <h5 class="form-section-title"><i class="bi bi-file-earmark-pdf"></i> Télécharger votre CV</h5>
+                
+                <% if (candidat && candidat.cv) { %>
+                    <div class="mb-3">
+                        <p><strong>CV actuel:</strong></p>
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="bi bi-file-earmark-pdf text-danger" style="font-size: 2rem;"></i>
+                            <div>
+                                <p class="mb-0"><%= candidat.cv %></p>
+                                <a href="/uploads/cvs/<%= candidat.cv %>" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> Voir le CV
+                                </a>
+                                <a href="/uploads/cvs/<%= candidat.cv %>" download class="btn btn-sm btn-outline-secondary">
+                                    <i class="bi bi-download"></i> Télécharger
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                <% } else { %>
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> Vous n'avez pas encore uploadé votre CV.
+                    </div>
+                <% } %>
+                
+                <form action="/candidat/cv/update" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="cv" class="form-label">Nouveau CV (PDF, DOC, DOCX - Max 5MB)</label>
+                        <input type="file" class="form-control" id="cv" name="cv" accept=".pdf,.doc,.docx" required>
+                        <small class="form-text text-muted">Formats acceptés: PDF, DOC, DOCX. Taille maximale: 5MB</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-upload"></i> Mettre à jour le CV
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/profile.js"></script>
+</body>
+</html>
+
